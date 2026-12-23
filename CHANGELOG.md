@@ -6,6 +6,9 @@ All notable changes to `@rathnasgala2/theme-storybook` are documented here.
 
 ## 4.2.0 - 2026-12-22
 
+- Published to npm for the first time on 2026-12-22 by hand (a package must
+  exist before its trusted publisher can be set); every later release
+  publishes from the Release workflow.
 - First release. The Storybook theme: an e-reader look with the Reader
   composition (library home and listings, book article, biography author page,
   compact header and footer, landscape media, spacious density).
