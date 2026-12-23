@@ -4,6 +4,15 @@ All notable changes to `@rathnasgala2/theme-storybook` are documented here.
 
 ## Unreleased
 
+## 4.2.2 - 2026-12-23
+
+- A playing video is no longer grey. The picture rule filtered containers
+  (`figure` and the article text), and a filter on a container greys the
+  YouTube or Vimeo player inside it. The theme now filters leaves: pictures,
+  paragraphs, preformatted text and summaries (plus cards, the hero and the
+  article head, which hold no video). Post pictures still follow the
+  `media-filter` token; the template keeps the video poster in colour.
+
 ## 4.2.1 - 2026-12-23
 
 - Pictures follow the `media-filter` token. Post pictures, covers, frames and

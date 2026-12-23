@@ -1,18 +1,23 @@
 @layer gala-components {
   /* Skin rules only: the template's gala-base layer owns layout. Storybook
      has no colour: the tokens are grey, and these rules grey everything a
-     token cannot reach. Two groups. The first holds pictures (post pictures,
-     covers, frames, video posters) and follows the media-filter token, which
-     is grey here; a site that asks for its pictures in their own colours gets
-     that token set to none by the template, and emoji in author text then
-     keep their colour too. The second (headings, avatars, brand marks, icons,
-     the footer) is always grey. */
+     token cannot reach. Two groups. The first holds pictures and follows the
+     media-filter token, which is grey here; a site that asks for its pictures
+     in their own colours gets that token set to none by the template, and
+     emoji in author text then keep their colour too. It filters leaves only,
+     never a container: a filter on a container greys the video player inside
+     it and no child can undo that. So the pictures themselves, the cards,
+     the hero and the article head (none of them hold a video) and the text
+     blocks are filtered, and .g-prose and figure are not. The template keeps
+     the video card's poster in colour itself. The second group (headings,
+     avatars, brand marks, icons, the footer) is always grey. */
   [data-gala-publication-root] img,
-  [data-gala-publication-root] figure,
-  [data-gala-publication-root] .g-prose,
   [data-gala-publication-root] .g-card,
   [data-gala-publication-root] .g-hero,
-  [data-gala-publication-root] .g-article-head {
+  [data-gala-publication-root] .g-article-head,
+  [data-gala-publication-root] p,
+  [data-gala-publication-root] pre,
+  [data-gala-publication-root] summary {
     filter: var(--gala-media-filter);
   }
 

@@ -2,13 +2,14 @@
   "schemaId": "urn:gala:schema:theme-contract:2.0.0",
   "schemaVersion": "2.0.0",
   "themeId": "storybook",
-  "package": "@rathnasgala2/theme-storybook@4.2.1",
+  "package": "@rathnasgala2/theme-storybook@4.2.2",
   "contractVersion": "4.1.0",
   "templateRange": "^4.4.0",
   "stylesheets": ["tokens.css", "components.css", "print.css"],
   "cssLayers": ["gala-tokens", "gala-components", "gala-print"],
   "slotHooks": [
     "code-block",
+    "disclosure-summary",
     "heading-1",
     "heading-2",
     "heading-3",
@@ -18,9 +19,9 @@
     "landmark-footer",
     "landmark-header",
     "landmark-navigation",
-    "media-figure",
     "media-image",
     "prose-link",
+    "prose-paragraph",
     "prose-strong",
     "slot-header-actions",
     "ui-article-head",
@@ -36,7 +37,6 @@
     "ui-hero",
     "ui-icon",
     "ui-mark",
-    "ui-prose",
     "ui-topic-icon"
   ],
   "tokens": [
@@ -632,8 +632,8 @@
     {
       "path": "components.css",
       "mediaType": "text/css",
-      "byteLength": "2053",
-      "sha256": "sha256:27a4fc9ca567f3834f25dbda7be8a97f9db353b278772df070abb8234899de97",
+      "byteLength": "2415",
+      "sha256": "sha256:1bd65140c2a424eb737c0a39fa9438a4f5e5174119c2438bf1ba3ea3907a0a0a",
       "license": "Apache-2.0"
     },
     {
@@ -652,14 +652,14 @@
     "fixture-token-catalog-contrast"
   ],
   "browserPolicyRef": "gala-theme-css-v2-20211224",
-  "integrity": "sha256:934a70bff0d19edf24e6638dd985cd46548ca898050c06129cddf35c46c2b6b2",
+  "integrity": "sha256:46b6eb94a25d68caeeb39e9c8af4669316d392f7b3fc66ecc20413061977572a",
   "budgets": {
     "maximumFileBytes": "32768",
     "maximumTotalBytes": "98304",
     "maximumFiles": 8
   },
   "fixtureDigest": "sha256:13ed5fe2ae941d682c86f4a0ca9974b8b38285e8f95db295bb447bf127df95d2",
-  "evidenceDigest": "sha256:876a77a758d6e1c23b72cd38d44133470bf86adc4d7e948ac03027c09e848008",
+  "evidenceDigest": "sha256:208d0cb1c2fa0c4a9b7747687c9e2a6ec7a802c1b60a8d2335312d069c46cc2e",
   "stylingContractDigest": "sha256:4afdcb555d21fc205ab332a9e8996a09e1eb607053353c399eb070d0f0525f29",
   "composition": {
     "schemaId": "urn:gala:schema:template-composition:2.0.0",
