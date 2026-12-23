@@ -1,11 +1,21 @@
 @layer gala-components {
   /* Skin rules only: the template's gala-base layer owns layout. Storybook
      has no colour: the tokens are grey, and these rules grey everything a
-     token cannot reach (pictures, covers, frames, video posters, emoji and
-     other coloured glyphs in author text, avatars and brand marks). */
+     token cannot reach. Two groups. The first holds pictures (post pictures,
+     covers, frames, video posters) and follows the media-filter token, which
+     is grey here; a site that asks for its pictures in their own colours gets
+     that token set to none by the template, and emoji in author text then
+     keep their colour too. The second (headings, avatars, brand marks, icons,
+     the footer) is always grey. */
   [data-gala-publication-root] img,
   [data-gala-publication-root] figure,
   [data-gala-publication-root] .g-prose,
+  [data-gala-publication-root] .g-card,
+  [data-gala-publication-root] .g-hero,
+  [data-gala-publication-root] .g-article-head {
+    filter: var(--gala-media-filter);
+  }
+
   [data-gala-publication-root] h1,
   [data-gala-publication-root] h2,
   [data-gala-publication-root] h3,
@@ -13,9 +23,6 @@
   [data-gala-publication-root] h5,
   [data-gala-publication-root] h6,
   [data-gala-publication-root] .g-dek,
-  [data-gala-publication-root] .g-card,
-  [data-gala-publication-root] .g-hero,
-  [data-gala-publication-root] .g-article-head,
   [data-gala-publication-root] .g-author-card,
   [data-gala-publication-root] .g-byline,
   [data-gala-publication-root] .g-avatar,

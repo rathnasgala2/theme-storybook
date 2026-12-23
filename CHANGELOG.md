@@ -4,6 +4,17 @@ All notable changes to `@rathnasgala2/theme-storybook` are documented here.
 
 ## Unreleased
 
+## 4.3.0 - 2026-12-23
+
+- Pictures follow the `media-filter` token. Post pictures, covers, frames and
+  video posters were greyed by a fixed rule; they now take
+  `var(--gala-media-filter)`, which is still grey in this theme, so nothing
+  changes for a site that sets nothing. A site whose appearance asks for
+  pictures in their own colours (`mediaColor: "original"`, renderer support
+  required) gets that token set to none by the template; emoji in post text
+  then keep their colour too. Headings, avatars, brand marks, icons and the
+  footer stay grey always.
+
 ## 4.2.0 - 2026-12-22
 
 - Published to npm for the first time on 2026-12-22 by hand (a package must

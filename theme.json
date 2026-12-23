@@ -2,7 +2,7 @@
   "schemaId": "urn:gala:schema:theme-contract:2.0.0",
   "schemaVersion": "2.0.0",
   "themeId": "storybook",
-  "package": "@rathnasgala2/theme-storybook@4.2.0",
+  "package": "@rathnasgala2/theme-storybook@4.3.0",
   "contractVersion": "4.1.0",
   "templateRange": "^4.4.0",
   "stylesheets": ["tokens.css", "components.css", "print.css"],
@@ -632,8 +632,8 @@
     {
       "path": "components.css",
       "mediaType": "text/css",
-      "byteLength": "1732",
-      "sha256": "sha256:5983a8e514a54865367fae36c151d3a9f0d0cdf64d8d309ee4c166c0f21b9f44",
+      "byteLength": "2053",
+      "sha256": "sha256:27a4fc9ca567f3834f25dbda7be8a97f9db353b278772df070abb8234899de97",
       "license": "Apache-2.0"
     },
     {
@@ -652,14 +652,14 @@
     "fixture-token-catalog-contrast"
   ],
   "browserPolicyRef": "gala-theme-css-v2-20211224",
-  "integrity": "sha256:907fb0a881fef73ef94b49d0a81a2c173ea4a5b89728b51bcd210b82da7a2e5f",
+  "integrity": "sha256:4f0a1408f4f0d4b6908b5780d99dbe6952e0e4a7b4f520ff4cada2733940e1d4",
   "budgets": {
     "maximumFileBytes": "32768",
     "maximumTotalBytes": "98304",
     "maximumFiles": 8
   },
   "fixtureDigest": "sha256:13ed5fe2ae941d682c86f4a0ca9974b8b38285e8f95db295bb447bf127df95d2",
-  "evidenceDigest": "sha256:70d5e8a602643fce161a25fcca1a5d07ff3167b33b6bbc7feaf2720d8bf6ca0a",
+  "evidenceDigest": "sha256:b9962d1c58c6239f6e3b26a9828a57127f56ad39d5eaa0ab453dbf6ba7029483",
   "stylingContractDigest": "sha256:4afdcb555d21fc205ab332a9e8996a09e1eb607053353c399eb070d0f0525f29",
   "composition": {
     "schemaId": "urn:gala:schema:template-composition:2.0.0",
