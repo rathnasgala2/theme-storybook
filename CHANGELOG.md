@@ -4,7 +4,7 @@ All notable changes to `@rathnasgala2/theme-storybook` are documented here.
 
 ## Unreleased
 
-## 4.3.0 - 2026-12-23
+## 4.2.1 - 2026-12-23
 
 - Pictures follow the `media-filter` token. Post pictures, covers, frames and
   video posters were greyed by a fixed rule; they now take
