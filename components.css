@@ -1,0 +1,42 @@
+@layer gala-components {
+  /* Skin rules only: the template's gala-base layer owns layout. Storybook
+     has no colour: the tokens are grey, and these rules grey everything a
+     token cannot reach (pictures, covers, frames, video posters, emoji and
+     other coloured glyphs in author text, avatars and brand marks). */
+  [data-gala-publication-root] img,
+  [data-gala-publication-root] figure,
+  [data-gala-publication-root] .g-prose,
+  [data-gala-publication-root] h1,
+  [data-gala-publication-root] h2,
+  [data-gala-publication-root] h3,
+  [data-gala-publication-root] h4,
+  [data-gala-publication-root] h5,
+  [data-gala-publication-root] h6,
+  [data-gala-publication-root] .g-dek,
+  [data-gala-publication-root] .g-card,
+  [data-gala-publication-root] .g-hero,
+  [data-gala-publication-root] .g-article-head,
+  [data-gala-publication-root] .g-author-card,
+  [data-gala-publication-root] .g-byline,
+  [data-gala-publication-root] .g-avatar,
+  [data-gala-publication-root] .g-mark,
+  [data-gala-publication-root] .g-brand,
+  [data-gala-publication-root] .g-icon,
+  [data-gala-publication-root] .g-topic-icon,
+  [data-gala-publication-root] .g-footer {
+    filter: grayscale(1);
+  }
+
+  [data-gala-publication-root] .g-chip {
+    background: var(--gala-paint-chip);
+    text-transform: var(--gala-label-transform);
+  }
+
+  [data-gala-publication-root] .g-avatar {
+    border-radius: var(--gala-radius-avatar);
+  }
+
+  [data-gala-publication-root] strong {
+    font-weight: var(--gala-weight-strong);
+  }
+}

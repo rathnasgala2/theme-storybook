@@ -1,0 +1,179 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verify (format, lint, conformance, digest, SBOM, audit)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      WORKSPACE_ROOT: ${{ github.workspace }}
+      GALA_THEME_TOOLING_DIR: ${{ github.workspace }}/theme-tooling
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      # Pinned to a commit of the shared tooling every @rathnasgala2/theme-*
+      # repository depends on (THD-M6). Not yet published to the registry
+      # (owner decision) — see theme-tooling/README.md "Status: not yet
+      # published" — so it is resolved by path via GALA_THEME_TOOLING_DIR.
+      - name: Check out the theme-tooling sibling repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: rathnasgala2/theme-tooling
+          ref: 186f9cbbf6f3cb8c8574e81da51ca53f78400b37 # 0.7.0
+          path: theme-tooling
+          persist-credentials: false
+
+      - name: Install the pinned Node.js distribution
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: theme-tooling/package-lock.json
+
+      - name: Verify toolchain pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(node --version)" = "v24.18.0"
+          test "$(npm --version)" = "11.16.0"
+
+      - name: Install the shared tooling's dependencies
+        working-directory: theme-tooling
+        run: npm ci
+
+      - name: Run the complete verify gate
+        working-directory: tooling
+        run: npm run verify
+
+      - name: Check gitleaks fragment drift (infra sibling optional)
+        working-directory: tooling
+        run: npm run workflows:drift
+
+  visual:
+    name: Visual/accessibility check (Playwright + axe-core)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      WORKSPACE_ROOT: ${{ github.workspace }}
+      GALA_THEME_TOOLING_DIR: ${{ github.workspace }}/theme-tooling
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Check out the theme-tooling sibling repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: rathnasgala2/theme-tooling
+          ref: 186f9cbbf6f3cb8c8574e81da51ca53f78400b37 # 0.7.0
+          path: theme-tooling
+          persist-credentials: false
+
+      - name: Install the pinned Node.js distribution
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: theme-tooling/package-lock.json
+
+      - name: Install the shared tooling's dependencies
+        working-directory: theme-tooling
+        run: npm ci
+
+      # `--with-deps` runs apt. On 2026-11-24 apt stalled on the runner's regional Ubuntu mirror and
+      # this step sat until the job's 30-minute limit cancelled the run (run 45319279136). The
+      # apt settings make a stalled mirror time out and be retried, and the step's own limit keeps
+      # a hang from costing the whole job.
+      - name: Install the Chromium browser this check drives
+        working-directory: theme-tooling
+        timeout-minutes: 8
+        run: |
+          printf '%s\n' 'Acquire::Retries "3";' 'Acquire::http::Timeout "20";' 'Acquire::https::Timeout "20";' \
+            | sudo tee /etc/apt/apt.conf.d/80-gala-timeouts > /dev/null
+          npx playwright install --with-deps chromium
+
+      - name: Run the visual/accessibility check
+        working-directory: tooling
+        run: npm run visual:check -- --out "${{ runner.temp }}/visual-check"
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: visual-check-screenshots
+          path: ${{ runner.temp }}/visual-check
+          if-no-files-found: ignore
+          retention-days: 14
+
+  audit:
+    name: Dependency audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GALA_THEME_TOOLING_DIR: ${{ github.workspace }}/theme-tooling
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check out the theme-tooling sibling repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: rathnasgala2/theme-tooling
+          ref: 186f9cbbf6f3cb8c8574e81da51ca53f78400b37 # 0.7.0
+          path: theme-tooling
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: theme-tooling/package-lock.json
+      - working-directory: theme-tooling
+        run: npm ci
+      - working-directory: tooling
+        run: npm run audit
+
+  gitleaks:
+    name: Gitleaks secret scan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the complete history
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install the checksum-pinned Gitleaks binary
+        shell: bash
+        run: |
+          install -d "${RUNNER_TEMP}/gitleaks"
+          curl --proto '=https' --tlsv1.2 --fail --silent --show-error --location --retry 3 \
+            'https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz' \
+            --output "${RUNNER_TEMP}/gitleaks/gitleaks.tar.gz"
+          cd "${RUNNER_TEMP}/gitleaks"
+          printf '%s  %s\n' \
+            '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb' \
+            'gitleaks.tar.gz' | sha256sum --check --strict
+          tar --extract --gzip --file gitleaks.tar.gz gitleaks
+
+      - name: Scan repository history for secrets
+        run: >-
+          "${RUNNER_TEMP}/gitleaks/gitleaks" git --redact --no-banner
+          --log-opts="--all" .

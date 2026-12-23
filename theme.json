@@ -1,0 +1,676 @@
+{
+  "schemaId": "urn:gala:schema:theme-contract:2.0.0",
+  "schemaVersion": "2.0.0",
+  "themeId": "storybook",
+  "package": "@rathnasgala2/theme-storybook@4.2.0",
+  "contractVersion": "4.1.0",
+  "templateRange": "^4.4.0",
+  "stylesheets": ["tokens.css", "components.css", "print.css"],
+  "cssLayers": ["gala-tokens", "gala-components", "gala-print"],
+  "slotHooks": [
+    "code-block",
+    "heading-1",
+    "heading-2",
+    "heading-3",
+    "heading-4",
+    "heading-5",
+    "heading-6",
+    "landmark-footer",
+    "landmark-header",
+    "landmark-navigation",
+    "media-figure",
+    "media-image",
+    "prose-link",
+    "prose-strong",
+    "slot-header-actions",
+    "ui-article-head",
+    "ui-author-card",
+    "ui-avatar",
+    "ui-brand",
+    "ui-byline",
+    "ui-card",
+    "ui-chip",
+    "ui-dek",
+    "ui-footer",
+    "ui-hero",
+    "ui-icon",
+    "ui-mark",
+    "ui-prose",
+    "ui-topic-icon"
+  ],
+  "tokens": [
+    {
+      "key": "border-button",
+      "type": "border",
+      "light": "1px solid #00000000",
+      "dark": "1px solid #00000000"
+    },
+    { "key": "border-card", "type": "border", "light": "none", "dark": "none" },
+    {
+      "key": "border-chip",
+      "type": "border",
+      "light": "1px solid #8f8c85",
+      "dark": "1px solid #6a6a6a"
+    },
+    {
+      "key": "border-code",
+      "type": "border",
+      "light": "1px solid #8f8c85",
+      "dark": "1px solid #6a6a6a"
+    },
+    {
+      "key": "border-media-divider",
+      "type": "border",
+      "light": "none",
+      "dark": "none"
+    },
+    {
+      "key": "border-quote",
+      "type": "border",
+      "light": "4px solid #111111",
+      "dark": "4px solid #dcdcdc"
+    },
+    {
+      "key": "border-row-divider",
+      "type": "border",
+      "light": "1px solid #8f8c85",
+      "dark": "1px solid #6a6a6a"
+    },
+    {
+      "key": "border-section-rule",
+      "type": "border",
+      "light": "none",
+      "dark": "none"
+    },
+    { "key": "border-width", "type": "length", "light": "1px", "dark": "1px" },
+    { "key": "card-inset", "type": "length", "light": "0", "dark": "0" },
+    {
+      "key": "card-pad",
+      "type": "box",
+      "light": "0.85rem 0 0",
+      "dark": "0.85rem 0 0"
+    },
+    {
+      "key": "card-title-size",
+      "type": "length",
+      "light": "1.25rem",
+      "dark": "1.25rem"
+    },
+    {
+      "key": "chip-pad",
+      "type": "box",
+      "light": "0.28rem 0.65rem",
+      "dark": "0.28rem 0.65rem"
+    },
+    {
+      "key": "color-accent",
+      "type": "color",
+      "light": "#111111",
+      "dark": "#dcdcdc"
+    },
+    {
+      "key": "color-accent-2",
+      "type": "color",
+      "light": "#111111",
+      "dark": "#dcdcdc"
+    },
+    {
+      "key": "color-border",
+      "type": "color",
+      "light": "#8f8c85",
+      "dark": "#6a6a6a"
+    },
+    {
+      "key": "color-btn-panel",
+      "type": "color",
+      "light": "#111111",
+      "dark": "#dcdcdc"
+    },
+    {
+      "key": "color-btn-panel-text",
+      "type": "color",
+      "light": "#e8e6e0",
+      "dark": "#000000"
+    },
+    {
+      "key": "color-btn-text",
+      "type": "color",
+      "light": "#e8e6e0",
+      "dark": "#000000"
+    },
+    {
+      "key": "color-canvas",
+      "type": "color",
+      "light": "#e8e6e0",
+      "dark": "#000000"
+    },
+    {
+      "key": "color-chip-text",
+      "type": "color",
+      "light": "#4d4b47",
+      "dark": "#a2a2a2"
+    },
+    {
+      "key": "color-code-canvas",
+      "type": "color",
+      "light": "#dfdcd4",
+      "dark": "#151515"
+    },
+    {
+      "key": "color-code-text",
+      "type": "color",
+      "light": "#111111",
+      "dark": "#dcdcdc"
+    },
+    {
+      "key": "color-danger",
+      "type": "color",
+      "light": "#111111",
+      "dark": "#dcdcdc"
+    },
+    {
+      "key": "color-focus",
+      "type": "color",
+      "light": "#111111",
+      "dark": "#dcdcdc"
+    },
+    {
+      "key": "color-footer",
+      "type": "color",
+      "light": "#00000000",
+      "dark": "#00000000"
+    },
+    {
+      "key": "color-header",
+      "type": "color",
+      "light": "#e8e6e0",
+      "dark": "#000000"
+    },
+    {
+      "key": "color-icon-accent",
+      "type": "color",
+      "light": "#111111",
+      "dark": "#dcdcdc"
+    },
+    {
+      "key": "color-input",
+      "type": "color",
+      "light": "#e8e6e0",
+      "dark": "#000000"
+    },
+    {
+      "key": "color-input-border",
+      "type": "color",
+      "light": "#8f8c85",
+      "dark": "#6a6a6a"
+    },
+    {
+      "key": "color-link",
+      "type": "color",
+      "light": "#111111",
+      "dark": "#dcdcdc"
+    },
+    {
+      "key": "color-link-underline",
+      "type": "color",
+      "light": "#63605a",
+      "dark": "#8b8b8b"
+    },
+    {
+      "key": "color-link-underline-hover",
+      "type": "color",
+      "light": "#111111",
+      "dark": "#dcdcdc"
+    },
+    {
+      "key": "color-link-visited",
+      "type": "color",
+      "light": "#4d4b47",
+      "dark": "#a2a2a2"
+    },
+    {
+      "key": "color-on-accent",
+      "type": "color",
+      "light": "#e8e6e0",
+      "dark": "#000000"
+    },
+    {
+      "key": "color-overlay",
+      "type": "color",
+      "light": "#00000073",
+      "dark": "#000000cc"
+    },
+    {
+      "key": "color-panel-muted",
+      "type": "color",
+      "light": "#4d4b47",
+      "dark": "#a2a2a2"
+    },
+    {
+      "key": "color-panel-text",
+      "type": "color",
+      "light": "#111111",
+      "dark": "#dcdcdc"
+    },
+    {
+      "key": "color-selection",
+      "type": "color",
+      "light": "#c9c5bc",
+      "dark": "#3a3a3a"
+    },
+    {
+      "key": "color-success",
+      "type": "color",
+      "light": "#111111",
+      "dark": "#dcdcdc"
+    },
+    {
+      "key": "color-surface",
+      "type": "color",
+      "light": "#e8e6e0",
+      "dark": "#000000"
+    },
+    {
+      "key": "color-surface-raised",
+      "type": "color",
+      "light": "#dfdcd4",
+      "dark": "#151515"
+    },
+    {
+      "key": "color-syntax-comment",
+      "type": "color",
+      "light": "#63605a",
+      "dark": "#8b8b8b"
+    },
+    {
+      "key": "color-syntax-function",
+      "type": "color",
+      "light": "#111111",
+      "dark": "#dcdcdc"
+    },
+    {
+      "key": "color-syntax-keyword",
+      "type": "color",
+      "light": "#111111",
+      "dark": "#dcdcdc"
+    },
+    {
+      "key": "color-syntax-number",
+      "type": "color",
+      "light": "#4d4b47",
+      "dark": "#a2a2a2"
+    },
+    {
+      "key": "color-syntax-string",
+      "type": "color",
+      "light": "#4d4b47",
+      "dark": "#a2a2a2"
+    },
+    {
+      "key": "color-text",
+      "type": "color",
+      "light": "#111111",
+      "dark": "#dcdcdc"
+    },
+    {
+      "key": "color-text-faint",
+      "type": "color",
+      "light": "#63605a",
+      "dark": "#8b8b8b"
+    },
+    {
+      "key": "color-text-muted",
+      "type": "color",
+      "light": "#4d4b47",
+      "dark": "#a2a2a2"
+    },
+    {
+      "key": "color-toc-active",
+      "type": "color",
+      "light": "#00000000",
+      "dark": "#00000000"
+    },
+    {
+      "key": "color-toc-active-text",
+      "type": "color",
+      "light": "#111111",
+      "dark": "#dcdcdc"
+    },
+    {
+      "key": "color-warning",
+      "type": "color",
+      "light": "#111111",
+      "dark": "#dcdcdc"
+    },
+    {
+      "key": "content-measure",
+      "type": "length",
+      "light": "34rem",
+      "dark": "34rem"
+    },
+    {
+      "key": "decor-size",
+      "type": "keyword",
+      "light": "100% 46rem",
+      "dark": "100% 46rem"
+    },
+    {
+      "key": "display-max",
+      "type": "length",
+      "light": "3.4rem",
+      "dark": "3.4rem"
+    },
+    {
+      "key": "display-style",
+      "type": "keyword",
+      "light": "normal",
+      "dark": "normal"
+    },
+    {
+      "key": "duration-base",
+      "type": "duration",
+      "light": "0ms",
+      "dark": "0ms"
+    },
+    {
+      "key": "duration-fast",
+      "type": "duration",
+      "light": "0ms",
+      "dark": "0ms"
+    },
+    {
+      "key": "duration-slow",
+      "type": "duration",
+      "light": "0ms",
+      "dark": "0ms"
+    },
+    {
+      "key": "ease-spring",
+      "type": "easing",
+      "light": "cubic-bezier(0.34, 1.4, 0.64, 1)",
+      "dark": "cubic-bezier(0.34, 1.4, 0.64, 1)"
+    },
+    {
+      "key": "ease-standard",
+      "type": "easing",
+      "light": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+      "dark": "cubic-bezier(0.2, 0.8, 0.2, 1)"
+    },
+    { "key": "focus-width", "type": "length", "light": "2px", "dark": "2px" },
+    {
+      "key": "font-body",
+      "type": "font-family",
+      "light": "Literata, Iowan Old Style, Palatino Linotype, Palatino, Georgia, ui-serif, serif",
+      "dark": "Literata, Iowan Old Style, Palatino Linotype, Palatino, Georgia, ui-serif, serif"
+    },
+    {
+      "key": "font-display",
+      "type": "font-family",
+      "light": "Literata, Iowan Old Style, Palatino Linotype, Palatino, Georgia, ui-serif, serif",
+      "dark": "Literata, Iowan Old Style, Palatino Linotype, Palatino, Georgia, ui-serif, serif"
+    },
+    {
+      "key": "font-label",
+      "type": "font-family",
+      "light": "ui-sans-serif, system-ui, Segoe UI, Roboto, sans-serif",
+      "dark": "ui-sans-serif, system-ui, Segoe UI, Roboto, sans-serif"
+    },
+    {
+      "key": "font-mono",
+      "type": "font-family",
+      "light": "ui-monospace, SF Mono, Menlo, Consolas, monospace",
+      "dark": "ui-monospace, SF Mono, Menlo, Consolas, monospace"
+    },
+    {
+      "key": "font-ui",
+      "type": "font-family",
+      "light": "ui-sans-serif, system-ui, Segoe UI, Roboto, sans-serif",
+      "dark": "ui-sans-serif, system-ui, Segoe UI, Roboto, sans-serif"
+    },
+    {
+      "key": "label-transform",
+      "type": "keyword",
+      "light": "none",
+      "dark": "none"
+    },
+    { "key": "lift-x", "type": "length", "light": "0", "dark": "0" },
+    { "key": "lift-y", "type": "length", "light": "0", "dark": "0" },
+    {
+      "key": "link-offset",
+      "type": "length",
+      "light": "0.22em",
+      "dark": "0.22em"
+    },
+    {
+      "key": "link-offset-hover",
+      "type": "length",
+      "light": "0.3em",
+      "dark": "0.3em"
+    },
+    {
+      "key": "link-skip-ink",
+      "type": "keyword",
+      "light": "auto",
+      "dark": "auto"
+    },
+    {
+      "key": "link-thickness",
+      "type": "length",
+      "light": "0.08em",
+      "dark": "0.08em"
+    },
+    {
+      "key": "media-filter",
+      "type": "keyword",
+      "light": "grayscale(1)",
+      "dark": "grayscale(1)"
+    },
+    {
+      "key": "media-filter-hover",
+      "type": "keyword",
+      "light": "grayscale(1)",
+      "dark": "grayscale(1)"
+    },
+    { "key": "media-zoom", "type": "number", "light": "1", "dark": "1" },
+    {
+      "key": "paint-button",
+      "type": "paint",
+      "light": "#111111",
+      "dark": "#dcdcdc"
+    },
+    {
+      "key": "paint-chip",
+      "type": "paint",
+      "light": "#e8e6e0",
+      "dark": "#000000"
+    },
+    {
+      "key": "paint-page-decor",
+      "type": "paint",
+      "light": "none",
+      "dark": "none"
+    },
+    {
+      "key": "paint-panel",
+      "type": "paint",
+      "light": "#dfdcd4",
+      "dark": "#151515"
+    },
+    { "key": "prose-leading", "type": "number", "light": "1.5", "dark": "1.5" },
+    {
+      "key": "prose-size",
+      "type": "length",
+      "light": "1.0625rem",
+      "dark": "1.0625rem"
+    },
+    {
+      "key": "quote-align",
+      "type": "keyword",
+      "light": "start",
+      "dark": "start"
+    },
+    { "key": "quote-mark", "type": "keyword", "light": "none", "dark": "none" },
+    {
+      "key": "quote-pad",
+      "type": "box",
+      "light": "0.25em 0 0.25em 1.25em",
+      "dark": "0.25em 0 0.25em 1.25em"
+    },
+    {
+      "key": "quote-style",
+      "type": "keyword",
+      "light": "normal",
+      "dark": "normal"
+    },
+    {
+      "key": "quote-transform",
+      "type": "keyword",
+      "light": "none",
+      "dark": "none"
+    },
+    { "key": "radius-avatar", "type": "length", "light": "0", "dark": "0" },
+    { "key": "radius-large", "type": "length", "light": "0", "dark": "0" },
+    { "key": "radius-media", "type": "length", "light": "0", "dark": "0" },
+    { "key": "radius-medium", "type": "length", "light": "0", "dark": "0" },
+    { "key": "radius-pill", "type": "length", "light": "0", "dark": "0" },
+    { "key": "radius-small", "type": "length", "light": "0", "dark": "0" },
+    { "key": "row-pad", "type": "length", "light": "1.5rem", "dark": "1.5rem" },
+    {
+      "key": "shadow-avatar-ring",
+      "type": "shadow",
+      "light": "none",
+      "dark": "none"
+    },
+    {
+      "key": "shadow-button",
+      "type": "shadow",
+      "light": "none",
+      "dark": "none"
+    },
+    { "key": "shadow-card", "type": "shadow", "light": "none", "dark": "none" },
+    {
+      "key": "shadow-card-hover",
+      "type": "shadow",
+      "light": "none",
+      "dark": "none"
+    },
+    {
+      "key": "shadow-dialog",
+      "type": "shadow",
+      "light": "none",
+      "dark": "none"
+    },
+    {
+      "key": "space-1",
+      "type": "length",
+      "light": "0.25rem",
+      "dark": "0.25rem"
+    },
+    { "key": "space-2", "type": "length", "light": "0.5rem", "dark": "0.5rem" },
+    {
+      "key": "space-3",
+      "type": "length",
+      "light": "0.75rem",
+      "dark": "0.75rem"
+    },
+    { "key": "space-4", "type": "length", "light": "1rem", "dark": "1rem" },
+    { "key": "space-6", "type": "length", "light": "1.5rem", "dark": "1.5rem" },
+    { "key": "space-8", "type": "length", "light": "2rem", "dark": "2rem" },
+    {
+      "key": "title-transform",
+      "type": "keyword",
+      "light": "none",
+      "dark": "none"
+    },
+    { "key": "tracking-display", "type": "length", "light": "0", "dark": "0" },
+    { "key": "tracking-label", "type": "length", "light": "0", "dark": "0" },
+    { "key": "tracking-title", "type": "length", "light": "0", "dark": "0" },
+    {
+      "key": "weight-display",
+      "type": "font-weight",
+      "light": "700",
+      "dark": "700"
+    },
+    {
+      "key": "weight-normal",
+      "type": "font-weight",
+      "light": "400",
+      "dark": "400"
+    },
+    {
+      "key": "weight-strong",
+      "type": "font-weight",
+      "light": "700",
+      "dark": "700"
+    },
+    {
+      "key": "weight-title",
+      "type": "font-weight",
+      "light": "700",
+      "dark": "700"
+    },
+    { "key": "weight-ui", "type": "font-weight", "light": "560", "dark": "560" }
+  ],
+  "palette": {
+    "profile": "gala-palette-follow-v1",
+    "follow": [
+      { "key": "color-accent", "light": [null], "dark": [null] },
+      { "key": "color-canvas", "light": [null], "dark": [null] },
+      { "key": "color-text", "light": [null], "dark": [null] }
+    ]
+  },
+  "modes": ["dark", "light", "system"],
+  "assets": [
+    {
+      "path": "tokens.css",
+      "mediaType": "text/css",
+      "byteLength": "17737",
+      "sha256": "sha256:d4c47360e20477dca2a0943658da0ed9e80073a07cd47335ea118966e789b0c5",
+      "license": "Apache-2.0"
+    },
+    {
+      "path": "components.css",
+      "mediaType": "text/css",
+      "byteLength": "1508",
+      "sha256": "sha256:613f3c476cf6e5cbff79ff80c0c12da7943b93f3d75f135e96ab2589df9603bf",
+      "license": "Apache-2.0"
+    },
+    {
+      "path": "print.css",
+      "mediaType": "text/css",
+      "byteLength": "686",
+      "sha256": "sha256:fb8dfd0d9a1dbc068e283d22c896a2c80791e7f2b17ce47f03628e94ba6a397e",
+      "license": "Apache-2.0"
+    }
+  ],
+  "fixtures": [
+    "fixture-absence-no-active-content",
+    "fixture-css-selector-catalog",
+    "fixture-package-file-set",
+    "fixture-schema-structural",
+    "fixture-token-catalog-contrast"
+  ],
+  "browserPolicyRef": "gala-theme-css-v2-20211224",
+  "integrity": "sha256:bee7e0322c55849eff6f14597157eccbd89e200535d71e27ce6f256a85fb61b8",
+  "budgets": {
+    "maximumFileBytes": "32768",
+    "maximumTotalBytes": "98304",
+    "maximumFiles": 8
+  },
+  "fixtureDigest": "sha256:13ed5fe2ae941d682c86f4a0ca9974b8b38285e8f95db295bb447bf127df95d2",
+  "evidenceDigest": "sha256:1fdb7c4b123898734cbfbbbad2e399276706258acd987dbf8a2ef90b962cb7cd",
+  "stylingContractDigest": "sha256:4afdcb555d21fc205ab332a9e8996a09e1eb607053353c399eb070d0f0525f29",
+  "composition": {
+    "schemaId": "urn:gala:schema:template-composition:2.0.0",
+    "schemaVersion": "2.0.0",
+    "profile": "reader",
+    "homeLayout": "library",
+    "articleLayout": "book",
+    "authorLayout": "biography",
+    "listingLayout": "library",
+    "headerLayout": "compact",
+    "footerLayout": "compact",
+    "mediaRatio": "landscape",
+    "density": "spacious"
+  }
+}
