@@ -31,6 +31,7 @@
     "ui-card",
     "ui-chip",
     "ui-dek",
+    "ui-dot",
     "ui-footer",
     "ui-hero",
     "ui-icon",
@@ -631,8 +632,8 @@
     {
       "path": "components.css",
       "mediaType": "text/css",
-      "byteLength": "1508",
-      "sha256": "sha256:613f3c476cf6e5cbff79ff80c0c12da7943b93f3d75f135e96ab2589df9603bf",
+      "byteLength": "1732",
+      "sha256": "sha256:5983a8e514a54865367fae36c151d3a9f0d0cdf64d8d309ee4c166c0f21b9f44",
       "license": "Apache-2.0"
     },
     {
@@ -651,14 +652,14 @@
     "fixture-token-catalog-contrast"
   ],
   "browserPolicyRef": "gala-theme-css-v2-20211224",
-  "integrity": "sha256:bee7e0322c55849eff6f14597157eccbd89e200535d71e27ce6f256a85fb61b8",
+  "integrity": "sha256:907fb0a881fef73ef94b49d0a81a2c173ea4a5b89728b51bcd210b82da7a2e5f",
   "budgets": {
     "maximumFileBytes": "32768",
     "maximumTotalBytes": "98304",
     "maximumFiles": 8
   },
   "fixtureDigest": "sha256:13ed5fe2ae941d682c86f4a0ca9974b8b38285e8f95db295bb447bf127df95d2",
-  "evidenceDigest": "sha256:1fdb7c4b123898734cbfbbbad2e399276706258acd987dbf8a2ef90b962cb7cd",
+  "evidenceDigest": "sha256:70d5e8a602643fce161a25fcca1a5d07ff3167b33b6bbc7feaf2720d8bf6ca0a",
   "stylingContractDigest": "sha256:4afdcb555d21fc205ab332a9e8996a09e1eb607053353c399eb070d0f0525f29",
   "composition": {
     "schemaId": "urn:gala:schema:template-composition:2.0.0",

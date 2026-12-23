@@ -36,6 +36,15 @@
     border-radius: var(--gala-radius-avatar);
   }
 
+  [data-gala-publication-root] a::before,
+  [data-gala-publication-root] a::after {
+    border-radius: var(--gala-radius-small);
+  }
+
+  [data-gala-publication-root] .g-dot {
+    border-radius: var(--gala-radius-small);
+  }
+
   [data-gala-publication-root] strong {
     font-weight: var(--gala-weight-strong);
   }
